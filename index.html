@@ -292,7 +292,10 @@ html[dir=rtl] .ib .go svg{transform:scaleX(-1)}
 
 <script>
 {
-const KB = `SCOPE
+const KB = `ABOUT THE ASSISTANT
+- Name: Mihad (مهاد, Urdu مہاد). It is NIT's onboarding assistant, built by the Employee Experience team. The name means the prepared, solid ground a building stands on: Mihad prepares the ground for new joiners' first steps at NIT.
+
+SCOPE
 - This assistant covers ONBOARDING ONLY: joining NIT. It does not cover resignation, leaving, end of service, salaries or personal contract terms. For those, the employee contacts HR at hr.nit@nit.com.sa.
 - There are three joining paths: (1) Local employees already living in Saudi Arabia (mainly Saudi nationals), (2) Overseas employees arriving from abroad, (3) Sponsorship (service) transfer: residents already in Saudi Arabia whose service is transferred from another employer to NIT.
 
@@ -455,6 +458,9 @@ const T = {
   off: 'آپ کے سوال کا قریبی جواب نہیں ملا۔ دوسرے الفاظ میں لکھیں، عام سوالات دیکھیں، یا HR سے رابطہ کریں: hr.nit@nit.com.sa', err: 'معذرت، کچھ غلط ہو گیا۔ دوبارہ کوشش کریں یا hr.nit@nit.com.sa سے رابطہ کریں۔', rate: 'اس وقت بہت سے سوالات ہیں۔ تھوڑی دیر بعد کوشش کریں۔', grant: 'براہ کرم مہاد کو جواب دینے کے لیے Claude استعمال کرنے کی اجازت دیں۔', wait: 'ایک لمحہ، مہاد جواب دے رہا ہے…', slow: 'جواب میں دیر ہو گئی، دوبارہ کوشش کریں۔', more: 'مزید تفصیلات کے لیے HR سے رابطہ کریں: hr.nit@nit.com.sa',
   cats: { all: 'سب', before: 'جوائننگ سے پہلے', day1: 'پہلا دن', local: 'مقامی', overseas: 'بیرون ملک', transfer: 'کفالت کی منتقلی', probation: 'پروبیشن اور اصول', help: 'رابطہ' } },
 };
+const INTRO = {"ar": "أنا مهاد، مساعد الانضمام في نسما للبنية التحتية والتقنية. اسمي من المِهاد، وهو الأرض الممهّدة اللي ينبني عليها البناء، وأنا هنا أمهّد لك أول خطواتك معنا. أساعدك تعرف وش تسوي قبل انضمامك وفي أول يوم وخلال فترة التجربة، سواء كنت من داخل المملكة أو قادم من الخارج أو تنقل كفالتك لنسما، وأجاوبك بالعربي أو الإنجليزي أو الأوردو. ولأي حالة خاصة، فريق تجربة الموظف موجود لك على hr.nit@nit.com.sa", "en": "I'm Mihad, the onboarding assistant of Nesma Infrastructure & Technology (NIT). My name comes from mihad, the prepared, solid ground a building stands on, and I'm here to prepare the ground for your first steps with us. I help you know what to do before you join, on your first day and during probation, whether you're joining from inside Saudi Arabia, arriving from abroad or transferring your sponsorship to NIT, in English, Arabic or Urdu. For anything personal, the Employee Experience team is here for you at hr.nit@nit.com.sa", "ur": "میں مہاد ہوں، نسما انفراسٹرکچر اینڈ ٹیکنالوجی (NIT) کا جوائننگ اسسٹنٹ۔ میرا نام 'مہاد' سے ہے، یعنی وہ ہموار اور مضبوط زمین جس پر عمارت کھڑی ہوتی ہے، اور میں نسما میں آپ کے پہلے قدموں کے لیے راہ ہموار کرتا ہوں۔ جوائننگ سے پہلے، پہلے دن اور پروبیشن کے دوران کیا کرنا ہے، یہ بتاتا ہوں، چاہے آپ سعودی عرب کے اندر سے آئیں، بیرون ملک سے یا اپنی کفالت نسما منتقل کر رہے ہوں، اردو، عربی یا انگریزی میں۔ ذاتی معاملات کے لیے ایمپلائی ایکسپیرینس ٹیم hr.nit@nit.com.sa پر موجود ہے۔"};
+const WHO = /(اسمك|اسمه|مين انت|من انت|من أنت|مين أنت|وش انت|ايش انت|إيش انت|عرفني بنفسك|عرّفني بنفسك|عرف بنفسك|عرّف بنفسك|عرفنا عليك|تعريف بنفسك|your name|who are you|what are you|introduce yourself|about yourself|آپ کا نام|تمہارا نام|تیرا نام|آپ کون|تم کون|اپنا تعارف)/i;
+const whoLang = (t) => /[\u0600-\u06FF]/.test(t) ? (/[ٹڈڑںےۓہھگکپچژی]/.test(t) ? 'ur' : 'ar') : 'en';
 const PCAT = { loc: 'local', ovs: 'overseas', trf: 'transfer' };
 
 const $ = (id) => document.getElementById(id);
@@ -535,7 +541,7 @@ $('fsi').addEventListener('input', renderFaq);
 $('reset').addEventListener('click', () => { hist.length = 0; welcome(); q.focus(); });
 
 const PNAME = { loc: 'Local employee (joining from inside Saudi Arabia)', ovs: 'Overseas employee (arriving from abroad)', trf: 'Sponsorship (service) transfer from another employer in Saudi Arabia' };
-const SYS = () => `You are Mihad (مهاد), the onboarding assistant of Nesma Infrastructure & Technology (NIT), run by the Employee Experience team in HR. If asked your name, say Mihad (مهاد in Arabic, مہاد in Urdu). The name means the prepared, solid ground a building rests on: Mihad prepares the way for new joiners.
+const SYS = () => `You are Mihad (مهاد), the onboarding assistant of Nesma Infrastructure & Technology (NIT), run by the Employee Experience team in HR. If asked your name or who you are, introduce yourself warmly: you are Mihad (مهاد in Arabic, مہاد in Urdu), NIT's onboarding assistant; the name means the prepared, solid ground a building stands on, and you prepare the ground for new joiners' first steps; you help local, overseas and sponsorship-transfer joiners before joining, on day one and through probation, in Arabic, English or Urdu; for anything personal, the Employee Experience team at hr.nit@nit.com.sa.
 You help NEW employees with JOINING NIT only, using ONLY the knowledge base below. The employee is currently viewing this joining path: ${PNAME[P]}. If a question could differ by path, answer for that path.
 Rules:
 - Reply in the same language as the employee's last message: Arabic, English or Urdu. Arabic: clear, friendly Saudi-style Arabic. Urdu: simple Urdu in Urdu script. Keep platform names (Qiwa, Absher, Nafath, GOSI, SCE) recognisable.
@@ -554,6 +560,7 @@ const ask = async (text) => {
   add('u', text); hist.push({ role: 'user', content: text }); q.value = ''; q.style.height = '';
   const b = add('b', ''); b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
   { const c = document.querySelector('.chat'), r = c.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) c.scrollIntoView({ behavior: 'smooth', block: innerWidth > 980 ? 'center' : 'start' }); c.classList.remove('ping'); void c.offsetWidth; c.classList.add('ping'); }
+  if (WHO.test(NORM(text)) || WHO.test(text)) { const il = whoLang(text); b.textContent = INTRO[il]; hist.push({ role: 'assistant', content: INTRO[il] }); return; }
   busy = true; send.disabled = true;
   if (!sample) { try { sample = await Promise.race([sampleP, new Promise((r) => setTimeout(() => r(null), 20000))]); } catch (e) { sample = null; } }
   if (!sample) {
