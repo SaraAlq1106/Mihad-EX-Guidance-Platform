@@ -458,7 +458,7 @@ const T = {
   off: 'آپ کے سوال کا قریبی جواب نہیں ملا۔ دوسرے الفاظ میں لکھیں، عام سوالات دیکھیں، یا HR سے رابطہ کریں: hr.nit@nit.com.sa', err: 'معذرت، کچھ غلط ہو گیا۔ دوبارہ کوشش کریں یا hr.nit@nit.com.sa سے رابطہ کریں۔', rate: 'اس وقت بہت سے سوالات ہیں۔ تھوڑی دیر بعد کوشش کریں۔', grant: 'براہ کرم مہاد کو جواب دینے کے لیے Claude استعمال کرنے کی اجازت دیں۔', wait: 'ایک لمحہ، مہاد جواب دے رہا ہے…', slow: 'جواب میں دیر ہو گئی، دوبارہ کوشش کریں۔', more: 'مزید تفصیلات کے لیے HR سے رابطہ کریں: hr.nit@nit.com.sa',
   cats: { all: 'سب', before: 'جوائننگ سے پہلے', day1: 'پہلا دن', local: 'مقامی', overseas: 'بیرون ملک', transfer: 'کفالت کی منتقلی', probation: 'پروبیشن اور اصول', help: 'رابطہ' } },
 };
-const INTRO = {"ar": "أنا مهاد، مساعد الانضمام في نسما للبنية التحتية والتقنية.", "en": "I'm Mihad, the onboarding assistant at Nesma Infrastructure & Technology.", "ur": "میں مہاد ہوں، نسما انفراسٹرکچر اینڈ ٹیکنالوجی کا جوائننگ اسسٹنٹ۔"};
+const INTRO = {"ar": "أنا مهاد، مساعد الانضمام في نسما للبنية التحتية والتقنية. كيف أقدر أساعدك؟", "en": "I'm Mihad, the onboarding assistant at Nesma Infrastructure & Technology. How can I help you?", "ur": "میں مہاد ہوں، نسما انفراسٹرکچر اینڈ ٹیکنالوجی کا جوائننگ اسسٹنٹ۔ میں آپ کی کیا مدد کر سکتا ہوں؟"};
 const WHO = /(اسمك|اسمه|مين انت|من انت|من أنت|مين أنت|وش انت|ايش انت|إيش انت|عرفني بنفسك|عرّفني بنفسك|عرف بنفسك|عرّف بنفسك|عرفنا عليك|تعريف بنفسك|your name|who are you|what are you|introduce yourself|about yourself|آپ کا نام|تمہارا نام|تیرا نام|آپ کون|تم کون|اپنا تعارف)/i;
 const whoLang = (t) => /[\u0600-\u06FF]/.test(t) ? (/[ٹڈڑںےۓہھگکپچژی]/.test(t) ? 'ur' : 'ar') : 'en';
 const PCAT = { loc: 'local', ovs: 'overseas', trf: 'transfer' };
@@ -541,7 +541,7 @@ $('fsi').addEventListener('input', renderFaq);
 $('reset').addEventListener('click', () => { hist.length = 0; welcome(); q.focus(); });
 
 const PNAME = { loc: 'Local employee (joining from inside Saudi Arabia)', ovs: 'Overseas employee (arriving from abroad)', trf: 'Sponsorship (service) transfer from another employer in Saudi Arabia' };
-const SYS = () => `You are Mihad (مهاد), the onboarding assistant of Nesma Infrastructure & Technology (NIT), run by the Employee Experience team in HR. If asked your name or who you are, reply with exactly this one sentence in the employee's language and nothing more: Arabic "أنا مهاد، مساعد الانضمام في نسما للبنية التحتية والتقنية.", English "I'm Mihad, the onboarding assistant at Nesma Infrastructure & Technology.", Urdu "میں مہاد ہوں، نسما انفراسٹرکچر اینڈ ٹیکنالوجی کا جوائننگ اسسٹنٹ۔"
+const SYS = () => `You are Mihad (مهاد), the onboarding assistant of Nesma Infrastructure & Technology (NIT), run by the Employee Experience team in HR. If asked your name or who you are, reply with exactly these two short sentences in the employee's language and nothing more: Arabic "أنا مهاد، مساعد الانضمام في نسما للبنية التحتية والتقنية. كيف أقدر أساعدك؟", English "I'm Mihad, the onboarding assistant at Nesma Infrastructure & Technology. How can I help you?", Urdu "میں مہاد ہوں، نسما انفراسٹرکچر اینڈ ٹیکنالوجی کا جوائننگ اسسٹنٹ۔ میں آپ کی کیا مدد کر سکتا ہوں؟"
 You help NEW employees with JOINING NIT only, using ONLY the knowledge base below. The employee is currently viewing this joining path: ${PNAME[P]}. If a question could differ by path, answer for that path.
 Rules:
 - Reply in the same language as the employee's last message: Arabic, English or Urdu. Arabic: clear, friendly Saudi-style Arabic. Urdu: simple Urdu in Urdu script. Keep platform names (Qiwa, Absher, Nafath, GOSI, SCE) recognisable.
